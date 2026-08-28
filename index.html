@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tyler Nagy</title>
+<meta name="description" content="Data analytics and data science portfolio for Tyler Nagy - featured projects, experience, and education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Spectral:ital@1&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #f4f5f0;
+    --surface: #fbfbf8;
+    --ink: #171a1f;
+    --ink-soft: #5b6169;
+    --ink-faint: #8b9098;
+    --line: #dcddd3;
+    --navy: #1e2a44;
+    --navy-soft: #3a4c72;
+    --amber: #b06f1e;
+    --amber-soft: #f0dcb8;
+    --shadow: 0 1px 2px rgba(23,26,31,0.04), 0 8px 24px rgba(23,26,31,0.05);
+    --radius: 3px;
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #13151b;
+      --surface: #1b1e26;
+      --ink: #ecedea;
+      --ink-soft: #a3a9b2;
+      --ink-faint: #6b7079;
+      --line: #2c303b;
+      --navy: #8fa3d6;
+      --navy-soft: #b7c5e8;
+      --amber: #e3a94f;
+      --amber-soft: #4a3a1e;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px rgba(0,0,0,0.35);
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #13151b;
+    --surface: #1b1e26;
+    --ink: #ecedea;
+    --ink-soft: #a3a9b2;
+    --ink-faint: #6b7079;
+    --line: #2c303b;
+    --navy: #8fa3d6;
+    --navy-soft: #b7c5e8;
+    --amber: #e3a94f;
+    --amber-soft: #4a3a1e;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 28px rgba(0,0,0,0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 28px; }
+  .wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 3px; }
+  a:hover { color: var(--amber); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+  h1, h2, h3 {
+    font-family: "Spectral", Georgia, serif;
+    font-weight: 600;
+    color: var(--ink);
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--navy);
+  }
+
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0;
+  }
+  .nav-name { font-family: "Spectral", serif; font-weight: 600; font-size: 17px; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; }
+  .nav-links a:hover { color: var(--amber); }
+  @media (max-width: 600px) { .nav-links { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .hero-eyebrow { margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(34px, 5.5vw, 52px); line-height: 1.08; }
+  .hero .role {
+    font-family: "Spectral", serif; font-style: italic; font-weight: 500;
+    color: var(--ink-soft); font-size: clamp(17px, 2.2vw, 20px); margin-top: 10px;
+  }
+  .hero p.lede {
+    max-width: 62ch; color: var(--ink-soft); font-size: 17px; margin-top: 20px;
+  }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+  .hero-links a {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; text-decoration: none;
+    color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px;
+  }
+  .hero-links a:hover { color: var(--amber); border-color: var(--amber); }
+
+  /* Stat strip */
+  .stats {
+    margin-top: 40px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+  }
+  .stat { padding: 18px 18px 0 0; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: clamp(22px, 3vw, 30px);
+    color: var(--amber); display: block; font-variant-numeric: tabular-nums;
+  }
+  .stat .label { color: var(--ink-soft); font-size: 12.5px; margin-top: 4px; display: block; }
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
+  }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .section-head h2 { font-size: 26px; }
+  .section-head .eyebrow { white-space: nowrap; }
+
+  /* ---------- About ---------- */
+  #about p { max-width: 66ch; color: var(--ink-soft); font-size: 16.5px; }
+  #about p strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Skills ---------- */
+  .skill-group { margin-bottom: 22px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group .cat {
+    font-family: "IBM Plex Mono", monospace; font-size: 12.5px; letter-spacing: 0.04em;
+    color: var(--ink-faint); display: block; margin-bottom: 10px;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13.5px; padding: 5px 11px; border: 1px solid var(--line);
+    border-radius: var(--radius); color: var(--ink-soft); background: var(--surface);
+  }
+
+  /* ---------- Projects ---------- */
+  .project-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+  }
+  @media (max-width: 720px) { .project-grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); padding: 26px 26px 24px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card .tag-line {
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--navy);
+  }
+  .card h3 { font-size: 19px; line-height: 1.25; }
+  .card p { color: var(--ink-soft); font-size: 15px; margin: 0; flex-grow: 1; }
+  .card .signal {
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--amber);
+    border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px;
+  }
+  .card .status {
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Experience / Education / Leadership ---------- */
+  .entry { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .entry:first-of-type { border-top: none; }
+  .entry .when { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--ink-faint); padding-top: 3px; }
+  .entry .what h3 { font-size: 17px; margin-bottom: 2px; }
+  .entry .org { color: var(--navy-soft); font-size: 14px; margin-bottom: 8px; display: block; }
+  .entry ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink-soft); font-size: 14.5px; }
+  .entry li { margin-bottom: 4px; }
+  @media (max-width: 600px) { .entry { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* ---------- Footer ---------- */
+  footer { padding: 44px 0 60px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  footer .msg { color: var(--ink-soft); font-size: 14.5px; max-width: 48ch; }
+  footer .links { display: flex; gap: 18px; }
+  footer .links a { font-family: "IBM Plex Mono", monospace; font-size: 13px; text-decoration: none; color: var(--ink); }
+  footer .links a:hover { color: var(--amber); }
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-name">Tyler Nagy</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow eyebrow">Data Analytics &amp; Data Science</div>
+    <h1>Tyler Nagy</h1>
+    <p class="role">Data Analytics Manager — building toward data science &amp; applied AI</p>
+    <p class="lede">I turn raw operational data into decisions — from radiology billing and turnaround-time reporting by day, to stochastic finance, NLP, and election-forecasting research through an MS in Data Science at Johns Hopkins. This page is the evidence: real projects, real numbers, real code where I can share it.</p>
+    <div class="hero-links">
+      <a href="mailto:tylerdnagy126@gmail.com">tylerdnagy126@gmail.com</a>
+      <a href="https://www.linkedin.com/in/tyler-nagy" target="_blank" rel="noopener">linkedin.com/in/tyler-nagy</a>
+      <a href="https://github.com/TylerNagy8" target="_blank" rel="noopener">github.com/TylerNagy8</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="num mono">150+</span><span class="label">radiologists reported on daily</span></div>
+      <div class="stat"><span class="num mono">0.54%</span><span class="label">Monte Carlo validation error, HJB portfolio model</span></div>
+      <div class="stat"><span class="num mono">13</span><span class="label">table schema shipped, COVID data pipeline</span></div>
+      <div class="stat"><span class="num mono">3+1</span><span class="label">degrees earned, one in progress (JHU, Dec '26)</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">01</span><h2>About</h2></div>
+    <p>I'm a <strong>Data Analytics Manager</strong> at a radiology services company, where I run the reporting and billing infrastructure behind 150+ radiologists across the country. My background is unusually cross-disciplinary: two undergraduate degrees in <strong>mathematics and public policy</strong>, an <strong>MBA</strong> concentrated in finance, and — currently — an <strong>MS in Data Science</strong> at Johns Hopkins, graduating this December.</p>
+    <p>That combination shows up in the work: I'm as comfortable writing a Hamilton-Jacobi-Bellman solver for a portfolio-optimization problem as I am building an executive Power BI dashboard or leading a client-facing consulting engagement. Right now I'm pushing further into applied AI — including an independent study using LLM-generated features to forecast U.S. elections — as I move toward data science and AI-focused roles.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">02</span><h2>Skills</h2></div>
+
+    <div class="skill-group">
+      <span class="cat">PROGRAMMING &amp; DATA ENGINEERING</span>
+      <div class="tags">
+        <span class="tag">Python (Pandas, scikit-learn, PyTorch, Hugging Face)</span>
+        <span class="tag">R</span><span class="tag">SQL</span><span class="tag">Docker</span>
+        <span class="tag">Apache Airflow</span><span class="tag">Flask / REST APIs</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Databricks</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="cat">MACHINE LEARNING &amp; STATISTICS</span>
+      <div class="tags">
+        <span class="tag">NLP (BERT)</span><span class="tag">Particle Swarm Optimization</span>
+        <span class="tag">Decision Trees &amp; Ensembles</span><span class="tag">Explainable AI (LIME)</span>
+        <span class="tag">Regression &amp; Hypothesis Testing</span><span class="tag">Monte Carlo &amp; Stochastic Modeling</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="cat">BI, REPORTING &amp; AUTOMATION</span>
+      <div class="tags">
+        <span class="tag">Power BI (DAX, Power Query)</span><span class="tag">Tableau</span>
+        <span class="tag">Advanced Excel</span><span class="tag">ETL &amp; Process Automation</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <span class="cat">BUSINESS &amp; LEADERSHIP</span>
+      <div class="tags">
+        <span class="tag">Executive / C-Suite Reporting</span><span class="tag">Financial &amp; Operations Analytics</span>
+        <span class="tag">Team Leadership</span><span class="tag">Management Consulting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap-wide">
+    <div class="section-head"><span class="eyebrow">03</span><h2>Featured Projects</h2></div>
+  </div>
+  <div class="wrap-wide">
+    <div class="project-grid">
+
+      <div class="card">
+        <span class="tag-line">JHU Independent Study · 2026–Present</span>
+        <h3>LLM-Driven Feature Engineering for Election Forecasting</h3>
+        <p>Designing a non-partisan pipeline that pairs traditional data science with LLM-generated ("real synthetic") features to forecast November gubernatorial, Senate, and House races. Uses distillation, ablation, and design-of-experiments methods to test which engineered features actually earn their keep.</p>
+        <span class="signal status">Status: in progress — codebase and paper targeted for public release</span>
+      </div>
+
+      <div class="card">
+        <span class="tag-line">JHU · Data Engineering · Team of 4</span>
+        <h3>End-to-End COVID-19 Data Pipeline</h3>
+        <p>Cleaned and normalized 10+ public datasets — including a live CDC API pull — into a relational schema, orchestrated the ETL with Apache Airflow, and exposed results through a Flask REST API, all containerized in Docker.</p>
+        <span class="signal">13-table PostgreSQL schema · full ERD · Airflow + Docker</span>
+        <a href="https://github.com/TylerNagy8/covid-data-pipeline" target="_blank" rel="noopener" style="font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12.5px;">View code on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="tag-line">JHU · Stochastic Differential Equations</span>
+        <h3>Optimal Portfolio Withdrawal Strategy</h3>
+        <p>Implemented the Dang &amp; Forsyth (2016) semi-self-financing Hamilton-Jacobi-Bellman framework to solve for optimal long-horizon portfolio withdrawal, validating the numerical PDE solution against large-scale simulation.</p>
+        <span class="signal">0.54% error vs. a 100,000-path Monte Carlo validation</span>
+        <a href="https://github.com/TylerNagy8/portfolio-optimization-hjb" target="_blank" rel="noopener" style="font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12.5px;">View code on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="tag-line">JHU · Data Science Methods &amp; Applications</span>
+        <h3>NLP, Optimization &amp; Explainable AI Models</h3>
+        <p>Built and evaluated BERT-based NLP models and particle-swarm-optimized classifiers on JHU's GPU research cluster, alongside decision tree models and LIME-based explainability analysis; earlier coursework covered gradient-boosted classification and clustering.</p>
+        <span class="signal">0.92 AUC, gradient-boosted classifier</span>
+        <a href="https://github.com/TylerNagy8/applied-ml-portfolio" target="_blank" rel="noopener" style="font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12.5px;">View code on GitHub &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="tag-line">Rollins College · Econometrics &amp; Political Economy</span>
+        <h3>Regression Modeling: Elections &amp; Public Health</h3>
+        <p>Built multi-linear regression models forecasting the effect of Black voter turnout on 2020 swing-state outcomes from polling data, and a second model identifying the socioeconomic drivers of child mortality across two developing regions.</p>
+        <span class="signal">58 countries modeled, Stata + regression diagnostics</span>
+      </div>
+
+      <div class="card">
+        <span class="tag-line">JHU · Computational Statistics &amp; Data Products</span>
+        <h3>Hurricane Path Prediction &amp; Portfolio Analysis</h3>
+        <p>Applied Monte Carlo simulation and bootstrapping to model hurricane landfall probability along the Florida coast; separately, analyzed cryptocurrency's role in a diversified retirement portfolio using Python and Tableau.</p>
+        <span class="signal">Bootstrapped confidence intervals on simulated storm paths</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">04</span><h2>Experience</h2></div>
+
+    <div class="entry">
+      <div class="when mono">Jan 2026 —<br>Present</div>
+      <div class="what">
+        <h3>Data Analytics Manager</h3>
+        <span class="org">Radiology Imaging Associates · Miami, FL (Remote)</span>
+        <ul>
+          <li>Manage productivity and compensation reporting for 150+ radiologists across multiple states.</li>
+          <li>Own end-to-end monthly billing and payouts for 7 partner hospitals; deliver turnaround-time compliance reporting to C-suite and hospital leadership across 20 hospitals in 6 states.</li>
+          <li>Leading the migration of all data sources into a Databricks lakehouse, rebuilding Power BI reporting on SQL-based semantic layers.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jun 2024 —<br>Jan 2026</div>
+      <div class="what">
+        <h3>Lead Data Analyst</h3>
+        <span class="org">Radiology Imaging Associates · Miami, FL (Remote)</span>
+        <ul>
+          <li>Built 20+ targeted Power BI report repositories; wrote complex SQL and designed relational structures integrating cross-functional datasets.</li>
+          <li>Reported directly to the CEO and COO on data strategy and new report development.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Sep 2024 —<br>Mar 2025</div>
+      <div class="what">
+        <h3>Survey Data Analyst <span class="org" style="display:inline">(Part-Time)</span></h3>
+        <span class="org">Vision Insights · Miami, FL (Remote)</span>
+        <ul>
+          <li>Analyzed fan survey data for professional sports teams and leagues, building marketing presentations for clients including USTA, NFL, and MLS.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="when mono">Jun 2023 —<br>May 2024</div>
+      <div class="what">
+        <h3>Data Analyst</h3>
+        <span class="org">Radiology Imaging Associates · Miami, FL (Remote)</span>
+        <ul>
+          <li>Spearheaded the company's first data division as its first-ever data analyst, transitioning manual Excel reporting into automated Power BI.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">05</span><h2>Education</h2></div>
+
+    <div class="entry">
+      <div class="when mono">Expected<br>Dec 2026</div>
+      <div class="what">
+        <h3>M.S. Data Science</h3>
+        <span class="org">Johns Hopkins University, Whiting School of Engineering</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when mono">May 2023</div>
+      <div class="what">
+        <h3>MBA</h3>
+        <span class="org">Crummer Graduate School of Business, Rollins College · GPA 3.99, Top of Class</span>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when mono">Dec 2021</div>
+      <div class="what">
+        <h3>B.A. Mathematics; B.A. Public Policy &amp; Political Economy</h3>
+        <span class="org">Rollins College · GPA 3.84</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head"><span class="eyebrow">06</span><h2>Leadership</h2></div>
+
+    <div class="entry">
+      <div class="when mono">Sep 2022 —<br>Feb 2023</div>
+      <div class="what">
+        <h3>Project Lead &amp; Client Liaison</h3>
+        <span class="org">MBA Consulting Capstone for PepsiCo Inc. · Crummer Graduate School of Business</span>
+        <ul>
+          <li>Led a 6-person consulting team redesigning new-hire onboarding across PepsiCo's DC/Maryland/Virginia plants.</li>
+          <li>Delivered a two-pronged solution (revamped e-learning + a new in-person mentorship program) projected to break even on a turnover reduction of just 8.5%.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="when mono">2021 —<br>2023</div>
+      <div class="what">
+        <h3>Team Captain</h3>
+        <span class="org">Rollins College Men's Soccer · Phil Roach Sportsmanship Award</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="msg">Open to data science, analytics, and applied AI roles. The best way to reach me is email — happy to walk through any project on this page in more depth, code included where it's shareable.</div>
+    <div class="links">
+      <a href="mailto:tylerdnagy126@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/tyler-nagy" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
